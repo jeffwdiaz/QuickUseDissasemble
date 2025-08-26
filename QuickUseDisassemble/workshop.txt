@@ -1,0 +1,9 @@
+"workshopitem"
+{
+	"appid"		"108600"
+	"contentfolder"		"C:/Users/jeffw/Desktop/Workspace/github/inPROGRESS/projzMods/QuickUseDisassemble/contents/"
+	"previewfile"		"C:/Users/jeffw/Desktop/Workspace/github/inPROGRESS/projzMods/QuickUseDisassemble/preview.png"
+	"visibility"		"0"
+	"title"		"QuickUse Disassemble"
+	"changenote"		"v1: Init"
+}
