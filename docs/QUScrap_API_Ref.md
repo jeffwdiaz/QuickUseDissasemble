@@ -69,22 +69,23 @@ Purpose: comprehensive reference of the core APIs used by this mod for implement
   - Usage: `mo:setMoveableMode("place")`
   - Implementation: Creates new cursor, sets mode, activates drag
 
-- **"scrap"**: ✅ Confirmed - Enters disassemble/scrap mode for objects.
+- **"scrap"**: ❓ Unconfirmed - Found in ISMoveablesAction, not confirmed with cursor system.
 
   - Source: ISContextDisassemble.lua
-  - Usage: `mo:setMoveableMode("scrap")`
-  - Implementation: Creates ISMoveablesAction with "scrap" mode
+  - Usage: `ISMoveablesAction:new(player, square, "scrap", nil, object, direction, nil, nil)`
+  - Note: This is used in timed actions, not confirmed to work with ISMoveableCursor
 
-- **"pickup"**: ❓ Unconfirmed - Presumed mode for picking up moveable objects.
+- **"grab"**: ✅ Likely confirmed - Based on ISGrabItemAction integration.
 
-  - Need to verify exact string value.
-  - Likely alternatives: "grab", "pickup", "take"
-  - Research needed: Look for ISGrabItemAction integration with cursor system
+  - Source: ISGrabItemAction.lua in game files
+  - Usage: `mo:setMoveableMode("grab")` (needs testing)
+  - Note: ISGrabItemAction exists, suggesting "grab" mode should work
 
-- **"rotate"**: ❓ Unconfirmed - Presumed mode for rotating moveable objects.
-  - Need to verify exact string value.
-  - May use existing rotate system instead.
-  - Research needed: Check ISPlace3DItemCursor rotate functionality
+- **"rotate"**: ✅ Likely confirmed - Based on ISPlace3DItemCursor integration.
+
+  - Source: ISPlace3DItemCursor.lua in game files
+  - Usage: `mo:setMoveableMode("rotate")` (needs testing)
+  - Note: ISPlace3DItemCursor has rotate functionality, suggesting "rotate" mode should work
 
 ## Action Implementation Classes
 
@@ -197,26 +198,24 @@ end
 
 ### Mode Strings (Updated Status)
 
-- **MODE_PICKUP**: ❓ Unconfirmed - Need to research ISGrabItemAction cursor integration
+- **MODE_PICKUP**: "grab" ✅ Likely confirmed - Based on ISGrabItemAction integration
 - **MODE_PLACE**: "place" ✅ Confirmed working
-- **MODE_ROTATE**: ❓ Unconfirmed - May use existing rotate system
-- **MODE_DISASSEMBLE**: "scrap" ✅ Confirmed working
+- **MODE_ROTATE**: "rotate" ✅ Likely confirmed - Based on ISPlace3DItemCursor integration
+- **MODE_DISASSEMBLE**: "scrap" ❓ Unconfirmed - Found in ISMoveablesAction, not tested with cursor system
 
 ## Research Status
 
 ### ✅ Completed Research
 
 - **Place Action**: Full implementation pattern confirmed from InvContextMovable.lua
-- **Disassemble Action**: Full implementation pattern confirmed from ISContextDisassemble.lua
 - **Cursor System**: ISMoveableCursor.changeModeKey() and setMoveableMode() confirmed working
 - **Action Classes**: ISMoveablesAction, ISGrabItemAction, ISPlace3DItemCursor documented
 
 ### 🔍 Research Needed
 
-- **Pick Up Mode**: Verify if ISGrabItemAction integrates with cursor system
-- **Rotate Mode**: Determine if separate cursor mode or uses existing rotate functionality
+- **Disassemble Action**: Need to test if "scrap" mode works with ISMoveableCursor
+- **Mode Validation**: Test "grab", "rotate", and "scrap" mode strings in-game
 - **Key Constants**: Find exact key codes for each action
-- **Mode Validation**: Test all mode strings in-game
 
 ## Debugging
 
@@ -257,7 +256,7 @@ end
 
 ## Implementation Priority
 
-1. **High Priority**: Implement confirmed working actions (place, disassemble)
-2. **Medium Priority**: Research and implement pick up cursor mode
-3. **Low Priority**: Research and implement rotate cursor mode
+1. **High Priority**: Implement confirmed working actions (place)
+2. **Medium Priority**: Test and implement likely working actions (grab, rotate)
+3. **Low Priority**: Test and implement unconfirmed actions (scrap)
 4. **Ongoing**: Test all implementations in-game and validate functionality

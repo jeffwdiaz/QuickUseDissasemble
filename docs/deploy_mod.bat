@@ -2,10 +2,10 @@
 echo Deploying mod to Project Zomboid workshop...
 
 REM Get the current directory (where this batch file is located)
-set "SOURCE_DIR=%~dp0..\QuickUseDrugs"
+set "SOURCE_DIR=%~dp0..\QuickUseDisassemble"
 
 REM Set the destination directory (Project Zomboid workshop folder)
-set "DEST_DIR=C:\Users\jeffw\Zomboid\Workshop\QuickUseDrugs"
+set "DEST_DIR=C:\Users\jeffw\Zomboid\Workshop\QuickUseDisassemble"
 
 REM Check if source directory exists
 if not exist "%SOURCE_DIR%" (
