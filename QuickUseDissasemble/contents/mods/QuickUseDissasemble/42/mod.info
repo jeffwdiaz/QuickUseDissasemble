@@ -1,0 +1,8 @@
+name=QuickUse Dissasemble
+id=QuickUseDissasemble
+author=fireblanket
+description=Pick up, Place, Rotate, Dissasemble
+poster=poster.png
+icon=icon.png
+clientOnly=true
+version=1.0
