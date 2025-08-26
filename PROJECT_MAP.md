@@ -11,13 +11,19 @@
 | SPEC.md
 | TODO.md
 |
-+---QuickUseDissasemble
++---docs
+| deploy_mod.bat
+| QUD_API_Ref.md
+| QUScrap_API_Ref.md
+| upload_to_workshop.ps1
+|
++---QuickUseDisassemble
 | | preview.png
 | | workshop.txt
 | |
 | \---contents
 | \---mods
-| \---QuickUseDissasemble
+| \---QuickUseDisassemble
 | | icon.png
 | | mod.info
 | | poster.png
@@ -41,9 +47,14 @@
 
 ## Descriptions
 
-- QuickUseDissasemble: Mod packaging root containing preview and workshop metadata.
-- QuickUseDissasemble/contents/mods/QuickUseDissasemble: Primary mod directory for distribution.
-- QuickUseDissasemble/42: Version-specific assets and config for supported PZ builds.
-- 42/media/lua/client: Client-side Lua scripts for keybind functionality.
-- 42/media/lua/shared/Translate/EN: English translations.
-- QuickUseDissasemble/common: Shared assets placeholder.
+- **docs/**: Project documentation and deployment scripts
+  - **QUD_API_Ref.md**: Legacy API reference from original drug mod
+  - **QUScrap_API_Ref.md**: Comprehensive API reference for disassembly mod implementation
+  - **deploy_mod.bat**: Windows batch script for mod deployment
+  - **upload_to_workshop.ps1**: PowerShell script for Steam Workshop uploads
+- **QuickUseDisassemble/**: Mod packaging root containing preview and workshop metadata
+- **QuickUseDisassemble/contents/mods/QuickUseDisassemble/**: Primary mod directory for distribution
+- **QuickUseDisassemble/42/**: Version-specific assets and config for Project Zomboid Build 42
+- **42/media/lua/client/**: Client-side Lua scripts for keybind functionality (currently contains old drug mod files)
+- **42/media/lua/shared/Translate/EN/**: English translation files
+- **QuickUseDisassemble/common/**: Shared assets placeholder
